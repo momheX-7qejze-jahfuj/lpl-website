@@ -117,8 +117,8 @@
    </div>
 
    <div class="card" id="request">
-    <!-- Form posts to the Cloudflare Pages Function at functions/api/workbook-request.js -->
-    <form id="wb-form" action="/api/workbook-request" method="POST" novalidate>
+    <!-- Form posts to the Cloudflare Worker at workbook-api.leadershippressurelab.com (see worker.js) -->
+    <form id="wb-form" action="https://workbook-api.leadershippressurelab.com/" method="POST" novalidate>
      <h3>Get the free workbook</h3>
      <p class="sub">24 fillable pages. Sent straight to your inbox.</p>
      <label for="wb-name">First name</label>
@@ -270,7 +270,7 @@
   });
   // Turnstile: the site key comes from Cloudflare settings, so this file never needs editing for it.
   if(location.protocol!=='file:'){
-    fetch('/api/workbook-request',{headers:{'Accept':'application/json'}}).then(function(r){return r.json();}).then(function(c){
+    fetch(f.action,{headers:{'Accept':'application/json'}}).then(function(r){return r.json();}).then(function(c){
       if(!c.siteKey) return;
       window.__wbNeedsTs=true;
       (function draw(){ if(window.turnstile){ window.__wbTsId=turnstile.render('#wb-turnstile',{sitekey:c.siteKey, theme:'light'}); } else { setTimeout(draw,150); } })();
