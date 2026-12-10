@@ -62,6 +62,7 @@
         <p style="font-size:.95rem;color:rgba(255,255,255,.55);max-width:520px;line-height:1.75;margin-bottom:2.5rem">Most leadership frameworks were built for corporate environments. The Torque Drive OS™ was built inside automotive retail — for managers who have a morning stand-up at 7:30am, a write-up desk by 8, and a month-end close that never waits. Seven pillars. Five pre-decision rules. One Weekly Rhythm Map that installs deliberate leadership behavior into every working day.</p>
         <div style="display:flex;gap:1rem;flex-wrap:wrap">
           <a class="btn btn--gold btn--lg" href="strategy-call.html">Book a Strategy Call <span class="btn__icon">→</span></a>
+          <a class="btn btn--outline btn--lg" href="#access">Client Sign In</a>
         </div>
       </div>
       <div class="reveal reveal-d2">
@@ -79,6 +80,75 @@
     </div>
   </div>
 </section>
+
+<!-- CLIENT ACCESS -->
+<section class="section section--cream" id="access" style="scroll-margin-top:var(--nav-h)">
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <div class="gold-rule"></div>
+      <span class="eyebrow">Client Access</span>
+      <h2>The Torque Drive OS&trade; Dashboard</h2>
+      <p>Your store's weekly rhythm, scorecards, and quarterly priorities in one place. Access is by invitation only.</p>
+    </div>
+    <div class="grid-2 reveal" style="gap:2rem;align-items:stretch">
+      <div style="background:var(--navy);border-radius:16px;padding:2.25rem;display:flex;flex-direction:column">
+        <span class="eyebrow">Already a client</span>
+        <h3 style="color:var(--white);margin-bottom:.75rem">Sign in to your store</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:.92rem;line-height:1.7;margin-bottom:1.75rem">Use the store email and password you were given. Your data stays behind your login. No one else sees your store.</p>
+        <a class="btn btn--gold btn--lg" href="https://torque.leadershippressurelab.com/" style="justify-content:center;margin-top:auto">Sign In to TORQUE <span class="btn__icon">→</span></a>
+        <p style="color:rgba(255,255,255,.35);font-size:.78rem;margin-top:1rem;text-align:center">Lost your password? Email <a href="mailto:joe@leadershippressurelab.com" style="color:var(--gold)">joe@leadershippressurelab.com</a></p>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2.25rem">
+        <span class="eyebrow">New here</span>
+        <h3 style="color:var(--navy);margin-bottom:.5rem">Request access</h3>
+        <p style="color:var(--mid);font-size:.9rem;margin-bottom:1.5rem">Tell us about your store. Coach Joe reviews every request personally and replies within one business day.</p>
+        <form id="torqueAccessForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="ta-name">Full name</label><input class="form-input" id="ta-name" name="name" required autocomplete="name"></div>
+            <div class="form-group"><label class="form-label" for="ta-email">Work email</label><input class="form-input" id="ta-email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="ta-store">Dealership or store</label><input class="form-input" id="ta-store" name="store" required autocomplete="organization"></div>
+            <div class="form-group"><label class="form-label" for="ta-role">Your role</label><input class="form-input" id="ta-role" name="role" placeholder="GM, Service Director..."></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="ta-stores">Number of stores</label>
+            <select class="form-input" id="ta-stores" name="stores"><option>1</option><option>2 to 4</option><option>5 to 9</option><option>10 or more</option></select></div>
+          <div class="form-group"><label class="form-label" for="ta-note">What do you want TORQUE to fix first? (optional)</label><textarea class="form-input" id="ta-note" name="message" style="min-height:90px"></textarea></div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="btn btn--navy btn--lg" type="submit" id="ta-btn" style="width:100%;justify-content:center">Request Access <span class="btn__icon">→</span></button>
+          <p id="ta-msg" role="status" style="font-size:.88rem;margin-top:1rem;min-height:1.2em"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  // Cloudflare Worker that emails Joe through Resend. No keys live in this page.
+  var ACCESS_URL = 'https://access.leadershippressurelab.com/';
+  var f = document.getElementById('torqueAccessForm');
+  if (!f) return;
+  var btn = document.getElementById('ta-btn'), msg = document.getElementById('ta-msg');
+  function say(t, ok){ msg.textContent = t; msg.style.color = ok ? '#1f7a4d' : '#b3261e'; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var need = ['ta-name','ta-email','ta-store'];
+    for (var i = 0; i < need.length; i++) {
+      var el = document.getElementById(need[i]);
+      if (!el.value.trim() || (el.type === 'email' && !el.checkValidity())) { el.focus(); say('Please add your name, a valid work email, and your store.', false); return; }
+    }
+    btn.disabled = true; say('Sending...', true);
+    var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
+    fetch(ACCESS_URL, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
+      .then(function(r){
+        if (!r.ok) throw new Error('bad');
+        f.reset(); say('Request received. Coach Joe will reply within one business day.', true);
+      })
+      .catch(function(){ say('That did not go through. Please email joe@leadershippressurelab.com.', false); })
+      .then(function(){ btn.disabled = false; });
+  });
+})();
+</script>
 
 <!-- 7 PILLARS -->
 <section class="section section--dark">
