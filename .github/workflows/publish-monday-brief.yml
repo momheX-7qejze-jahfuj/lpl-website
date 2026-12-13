@@ -1,0 +1,38 @@
+# Publishes whatever is waiting on the "next-brief" branch every Monday morning.
+# Save this file in your repo at: .github/workflows/publish-monday-brief.yml
+name: Publish Monday Brief
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # Mondays 13:00 UTC = 5:00 AM Pacific in winter, 6:00 AM in summer
+  workflow_dispatch:        # adds a "Run workflow" button so you can publish by hand
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge next-brief into the live branch
+        run: |
+          if ! git ls-remote --exit-code --heads origin next-brief >/dev/null; then
+            echo "No next-brief branch this week. Nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin next-brief
+          git merge --no-edit origin/next-brief
+          git push origin HEAD:${{ github.event.repository.default_branch }}
+          git push origin --delete next-brief
+
+      - name: Ask GitHub Pages to rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
