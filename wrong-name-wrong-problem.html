@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong Name, Wrong Problem: Fix the Cause, Not the Person | The Pressure Line | The Leadership Pressure Lab</title>
+<meta name="description" content="Why good leaders blame people for system problems, and a five step way to fix the cause. A fixed ops story about turnover, accountability, and torquing the system to spec.">
+<meta name="author" content="Joseph Clementi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wrong Name, Wrong Problem: Fix the Cause, Not the Person">
+<meta property="og:description" content="Why good leaders blame people for system problems, and a five step way to fix the cause. A fixed ops story about turnover, accountability, and torquing the system to spec.">
+<meta property="og:url" content="https://leadershippressurelab.com/wrong-name-wrong-problem.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://leadershippressurelab.com/wrong-name-wrong-problem.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Wrong Name, Wrong Problem: Fix the Cause, Not the Person","description":"Why good leaders blame people for system problems, and a five step way to fix the cause. A fixed ops story about turnover, accountability, and torquing the system to spec.","author":{"@type":"Person","name":"Joseph Clementi"},"publisher":{"@type":"Organization","name":"The Leadership Pressure Lab"}}</script>
+<style>
+:root{--gold:#C8A24A;--navy:#0E1B2E;--maroon:#7A1E2C;--gray:#5B6B7E;--slate:#1C2A3A;--cream:#F8F6F2;--paper:#F4EFE4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--slate);font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.7}
+.mono{font-family:Consolas,'Courier New',monospace}
+header.mast{background:var(--navy);color:var(--cream);padding:22px 24px;border-bottom:4px solid var(--maroon)}
+header.mast .wrap{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+header.mast .brand{font-family:Consolas,monospace;letter-spacing:.18em;font-size:13px;color:var(--gold);font-weight:bold}
+header.mast .line{font-family:Consolas,monospace;letter-spacing:.18em;font-size:12px}
+header.mast a{color:var(--cream);text-decoration:none}
+article{max-width:720px;margin:0 auto;padding:48px 24px 72px}
+.kicker{font-family:Consolas,monospace;font-size:12px;letter-spacing:.2em;color:var(--maroon);text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,54px);line-height:1.1;color:var(--navy);margin:10px 0 14px}
+.dek{font-style:italic;color:var(--maroon);font-size:22px;line-height:1.45;margin:0 0 18px}
+.meta{font-family:Consolas,monospace;font-size:13px;color:var(--gray);padding-bottom:26px;border-bottom:1px solid #d9d2c3;margin-bottom:34px}
+p{margin:0 0 1.05em}
+h2{font-family:Consolas,monospace;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border-top:1px solid var(--gold);padding-top:16px;margin:48px 0 18px}
+strong{color:var(--navy)}
+h3{font-size:21px;font-style:italic;color:var(--maroon);margin:30px 0 10px}
+ul.pair{margin:0 0 1.05em;padding-left:28px}
+ul.pair li{margin-bottom:6px}
+ul.pair li::marker{color:var(--gold)}
+.opener{font-size:30px;line-height:1.3;font-weight:bold;font-style:italic;color:var(--maroon);margin:6px 0 26px}
+figure.chart{margin:30px 0 32px;border:1px solid #e3dccd}
+figure.chart svg{display:block;width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.boxcta{border-top:1px solid var(--gold);padding-top:14px;margin:18px 0 0;font-size:17px}
+.boxcta a{color:var(--maroon);font-weight:bold}
+a.ref{color:var(--maroon);text-decoration:underline;text-underline-offset:3px}
+.pull{margin:28px 0 32px;padding:4px 0 4px 22px;border-left:5px solid var(--maroon);font-size:27px;line-height:1.35;font-style:italic;font-weight:bold;color:var(--navy)}
+.said{text-align:center;font-style:italic;font-size:24px;color:var(--maroon);margin:22px 0 26px}
+.label{font-family:Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;font-size:13px;font-weight:bold;color:var(--gold);margin-bottom:14px}
+.frame{background:var(--paper);border-top:4px solid var(--gold);padding:28px 30px;margin:40px 0}
+.frame .intro{font-style:italic}
+.frame .triad{color:var(--maroon);font-weight:bold;font-size:22px;margin:16px 0 0}
+.move{background:var(--navy);color:var(--cream);padding:34px 32px;margin:40px 0;border-radius:2px}
+.move .q{color:var(--gold);font-weight:bold;font-size:23px;line-height:1.4}
+.move .closer{border-top:1px solid var(--gold);padding-top:16px;margin:22px 0 0;color:var(--gold);font-style:italic}
+.close{margin-top:36px}
+.signoff{color:var(--maroon);font-style:italic;font-weight:bold;font-size:22px;margin:34px 0 4px}
+.signname{color:var(--navy);margin-bottom:10px}
+.bio{font-style:italic;color:var(--gray);font-size:17px;border-top:1px solid #d9d2c3;padding-top:20px}
+.close a{color:var(--maroon)}
+.cta{display:inline-block;margin:6px 10px 6px 0;padding:12px 20px;background:var(--gold);color:var(--navy);font-family:Consolas,monospace;font-weight:bold;letter-spacing:.08em;font-size:13px;text-decoration:none;text-transform:uppercase}
+.cta.alt{background:transparent;border:2px solid var(--navy)}
+.sig{text-align:center;font-style:italic;color:var(--navy);margin:40px 0 18px;font-size:20px}
+.by{text-align:center;font-family:Consolas,monospace;font-size:12.5px;color:var(--gray);border-top:1px solid var(--gold);padding-top:14px}
+.tags{text-align:center;font-family:Consolas,monospace;font-size:12.5px;color:var(--gold)}
+footer{background:var(--navy);color:var(--cream);text-align:center;padding:22px;font-family:Consolas,monospace;font-size:12px;letter-spacing:.08em}
+@media(max-width:560px){body{font-size:18px}.move,.frame{padding:24px 20px}.pull{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="brand" href="https://leadershippressurelab.com/">THE LEADERSHIP PRESSURE LAB</a><a class="line" href="https://leadershippressurelab.com/monday-brief.html">THE MONDAY BRIEF &middot; THE PRESSURE LINE</a></div></header>
+<article>
+<div class="kicker">Field notes on leadership under load</div>
+<h1>Wrong Name, Wrong Problem</h1>
+<p class="dek">Most leaders tighten the person. The fix is torquing the system to spec.</p>
+<div class="meta">By Joseph &ldquo;Coach Joe&rdquo; Clementi &middot; 7 min read</div>
+<p>The whiteboard in the managers' room never comes all the way clean.</p>
+<p>Catch it in the morning light and you can still see them. Faint ghosts of old names. A salesperson who lasted four months. An advisor nobody quite remembers. A tech who left for the shop down the street.</p>
+<p>On Tuesday, before the coffee finished brewing, four new names went up over the old ones. Eli, service advisor. Kayla, sales. Victor, parts. Bri, BDC. A red number sat beside each one.</p>
+<p>Tom, the service manager, went first. He sounded more tired than angry.</p>
+<p class="said">“I told Eli to raise his hours per repair order three weeks ago. He's still at 1.1. I think it's time.”</p>
+<p>The others followed. Kayla couldn't close. Victor kept missing special orders. Bri wouldn't make the calls. Nobody in that room was cruel. Every manager had a number to hit, and the number needed somewhere to land.</p>
+<p>By 8:40, everyone agreed.</p>
+<p>Dana, the general manager, had been quiet the whole time. Now Dana stood, took the marker out of Tom's hand, and capped it.</p>
+<p class="said">“Give me a week.”</p>
+<blockquote class="pull">Everyone agreed. That should have been the first warning.</blockquote>
+<h2>The Math Nobody Did</h2>
+<p>That night, Dana did the math the meeting skipped. Gallup puts the cost of replacing one employee at <a class="ref" href="https://www.gallup.com/workplace/247391/fixable-problem-costs-businesses-trillion.aspx" target="_blank" rel="noopener">one half to two times their annual salary</a>, and calls that conservative. Four names could mean four of those bills.</p>
+<p>A second line in that research stung more. Over half of the people who quit say no manager talked with them about their future in the three months before they left.</p>
+<p>The room had spent an hour talking about Eli, Kayla, Victor, and Bri. Nobody had talked with them.</p>
+<h2>The Mirror</h2>
+<p>I've been Tom. I've written the name on the board myself and called it accountability.</p>
+<p>Stanford psychologist Lee Ross called it the <a class="ref" href="https://ethicsunwrapped.utexas.edu/glossary/fundamental-attribution-error" target="_blank" rel="noopener">fundamental attribution error</a>. When we judge someone else's results, we give too much weight to the person and too little to the situation around them.</p>
+<p>Our dashboards make it worse. They put a lagging number next to a name and leave out the bay, the rule, and the promise made at the counter.</p>
+<p>So Dana set one rule for the week. No names until the work had been walked.</p>
+<h2>Walk Upstream</h2>
+<p>Dana started walking. Not toward Eli. Toward Eli's tickets.</p>
+<p>Three weeks of repair orders told a quieter story. Eli wasn't failing to sell. Eli had almost nothing to sell, because the inspections coming back were thin. Sorted by bay, the pattern was hard to miss. Bay 17 was completing far fewer than the rest of the shop.</p>
+<p>Rosa was there, working a set of lug nuts with a torque wrench. Click. Next one. Click.</p>
+<p>“Every wheel by hand?”</p>
+<p class="said">“Every one. Too tight and you stretch the stud. Too loose and the wheel walks off on the freeway.”</p>
+<p>When Dana asked about the inspections, Rosa didn't look up.</p>
+<p class="said">“Every waiter in the building comes to me, because I'm closest to the door. I get 45 minutes. I can rotate the tires or I can inspect the car. Not both.”</p>
+<p>It started last spring, the week the express tech quit. Someone said to send the waiters to 17 for a few days. Nobody ever said stop.</p>
+<p>Rosa was the one person nobody had written on the board, and the one the store could least afford to lose. TechForce Foundation's <a class="ref" href="https://techforce.org/supplydemand/" target="_blank" rel="noopener">2026 workforce report</a> found automotive employers hired 385,716 technicians in 2025 and lost 376,961. All that hiring added fewer than 9,000. Their verdict: “You cannot solve a shortage if you cannot keep the people you train.”</p>
+<blockquote class="pull">Nobody made that rule. A vacancy did. And the rule outlived the reason.</blockquote>
+<h2>Four Names, One Bay</h2>
+<p>Dana took the long way back through the building.</p>
+<p>In the BDC, Bri's list of declined repair follow ups was half its old length. Fewer inspections meant fewer findings, and fewer people to call. At the parts counter, repairs that should have been caught on the first visit were arriving on the second, already urgent. Victor was ordering in a rush, all day.</p>
+<p>On the sales floor, Kayla worked cold walk ins while warm buyers sat in the service lounge. Cox Automotive found that <a class="ref" href="https://www.coxautoinc.com/insights/new-cox-automotive-study-finds-dealerships-have-lost-12-of-service-visits-to-competition-since-2018/" target="_blank" rel="noopener">over half of customers facing a major repair would consider trading in</a>, yet most are never approached. A repair nobody finds never turns into that conversation.</p>
+<blockquote class="pull">Four names. One bay.</blockquote>
+<h2>The Chain Nobody Reads</h2>
+<p>Back in the office, Dana wiped a corner of the whiteboard and drew the chain the way the work actually flows.</p>
+<figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="auto" role="img" aria-label="A four-link causal chain. 01 Operational lever: dispatch routes every waiter to bay 17. 02 Leading indicator: bay 17 completes fewer inspections. 03 Commercial metric: advisor at 1.1, BDC list runs thin, parts orders late. 04 Financial outcome: gross slides in service, parts, and sales. Most meetings start at the outcome and stop at the metric. The cause lives at the lever.">
+  <rect width="1200" height="640" fill="#F8F6F2"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#0E1B2E"/>
+  <text x="60" y="80" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" letter-spacing="3" fill="#5B6B7E" font-weight="700">HOW THE WORK ACTUALLY FLOWS</text>
+  <text x="60" y="138" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="46" font-weight="700" fill="#0E1B2E">The chain nobody reads</text>
+  <g><title>OPERATIONAL LEVER: Dispatch routes every waiter to bay 17</title>
+  <rect x="60" y="200" width="246" height="250" rx="8" fill="#FFFFFF" stroke="#C8A24A" stroke-width="5"/>
+  <rect x="60" y="200" width="246" height="10" rx="4" fill="#C8A24A"/>
+  <text x="82" y="258" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="34" font-weight="700" fill="#7A1E2C">01</text>
+  <text x="82" y="292" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" fill="#0E1B2E">OPERATIONAL LEVER</text>
+  <text x="82" y="318" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#5B6B7E">The cause you control</text>
+  <line x1="82" y1="338" x2="284" y2="338" stroke="#D9D2C3" stroke-width="1.5"/>
+  <text x="82" y="372" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">Dispatch routes</text><text x="82" y="400" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">every waiter</text><text x="82" y="428" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">to bay 17</text>
+  </g><path d="M310 325 L332 325" stroke="#0E1B2E" stroke-width="3"/><path d="M330 317 L340 325 L330 333 Z" fill="#0E1B2E"/><g><title>LEADING INDICATOR: Bay 17 completes fewer inspections</title>
+  <rect x="338" y="200" width="246" height="250" rx="8" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="2"/>
+  <rect x="338" y="200" width="246" height="10" rx="4" fill="#0E1B2E"/>
+  <text x="360" y="258" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="34" font-weight="700" fill="#5B6B7E">02</text>
+  <text x="360" y="292" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" fill="#0E1B2E">LEADING INDICATOR</text>
+  <text x="360" y="318" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#5B6B7E">The behavior that shifts</text>
+  <line x1="360" y1="338" x2="562" y2="338" stroke="#D9D2C3" stroke-width="1.5"/>
+  <text x="360" y="372" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">Bay 17 completes</text><text x="360" y="400" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">fewer inspections</text>
+  </g><path d="M588 325 L610 325" stroke="#0E1B2E" stroke-width="3"/><path d="M608 317 L618 325 L608 333 Z" fill="#0E1B2E"/><g><title>COMMERCIAL METRIC: Advisor at 1.1, BDC list runs thin, parts orders late</title>
+  <rect x="616" y="200" width="246" height="250" rx="8" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="2"/>
+  <rect x="616" y="200" width="246" height="10" rx="4" fill="#0E1B2E"/>
+  <text x="638" y="258" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="34" font-weight="700" fill="#5B6B7E">03</text>
+  <text x="638" y="292" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" fill="#0E1B2E">COMMERCIAL METRIC</text>
+  <text x="638" y="318" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#5B6B7E">What the business feels</text>
+  <line x1="638" y1="338" x2="840" y2="338" stroke="#D9D2C3" stroke-width="1.5"/>
+  <text x="638" y="372" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">Advisor at 1.1,</text><text x="638" y="400" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">BDC list runs thin,</text><text x="638" y="428" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">parts orders late</text>
+  </g><path d="M866 325 L888 325" stroke="#0E1B2E" stroke-width="3"/><path d="M886 317 L896 325 L886 333 Z" fill="#0E1B2E"/><g><title>FINANCIAL OUTCOME: Gross slides in service, parts, and sales</title>
+  <rect x="894" y="200" width="246" height="250" rx="8" fill="#FFFFFF" stroke="#D9D2C3" stroke-width="2"/>
+  <rect x="894" y="200" width="246" height="10" rx="4" fill="#0E1B2E"/>
+  <text x="916" y="258" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="34" font-weight="700" fill="#5B6B7E">04</text>
+  <text x="916" y="292" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" fill="#0E1B2E">FINANCIAL OUTCOME</text>
+  <text x="916" y="318" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#5B6B7E">Where it lands</text>
+  <line x1="916" y1="338" x2="1118" y2="338" stroke="#D9D2C3" stroke-width="1.5"/>
+  <text x="916" y="372" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">Gross slides in</text><text x="916" y="400" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">service, parts,</text><text x="916" y="428" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#0E1B2E">and sales</text>
+  </g>
+  <!-- where meetings go: from 04 back to 03 -->
+  <path d="M1017 462 L1017 500 L749 500" fill="none" stroke="#7A1E2C" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M753 492 L739 500 L753 508 Z" fill="#7A1E2C"/>
+  <text x="739" y="540" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#7A1E2C">Where meetings stop, and write a name</text>
+  <!-- where the cause lives -->
+  <path d="M183 462 L183 500" stroke="#C8A24A" stroke-width="4"/>
+  <circle cx="183" cy="500" r="7" fill="#C8A24A"/>
+  <text x="82" y="540" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#0E1B2E">Where the cause lives</text>
+  <text x="1140" y="618" text-anchor="end" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" letter-spacing="3" font-weight="700" fill="#C8A24A">THE PRESSURE LINE</text>
+</svg><table class="sr-only"><caption>A four-link causal chain. Operational lever: dispatch routes every waiter to bay 17. Leading indicator: bay 17 completes fewer inspections. Commercial metric: the advisor sits at 1.1, the BDC list runs thin, parts orders come in late. Financial outcome: gross slides in service, parts, and sales. Most meetings start at the financial outcome and stop at the commercial metric, where they write a name. The cause lives at the operational lever.</caption><tr><th>Operational lever</th><td>Dispatch routes every waiter to bay 17</td></tr><tr><th>Leading indicator</th><td>Bay 17 completes fewer inspections</td></tr><tr><th>Commercial metric</th><td>Advisor at 1.1, thin BDC list, late parts orders</td></tr><tr><th>Financial outcome</th><td>Gross slides in service, parts, and sales</td></tr></table></figure>
+<p>Most meetings read it backward. They start with the money, stop at the metric, and write a name beside it. The cause sits at the far end, at the one lever leadership controls. And one lever can quietly feed every department in the building.</p>
+<h2>Torque to Spec</h2>
+<p>Dana kept thinking about Rosa's wrench.</p>
+<p>The meeting had been torquing people, harder every week. That's too tight. The pressure lands on one person until something strips. Yet the meeting itself was too loose. Everyone agreed, nobody owned anything, and by Wednesday the bolt had backed out.</p>
+<p>Robert Yerkes and John Dodson sketched this curve in 1908. Performance climbs with pressure up to a point, then falls. The idea has critics, but a 2024 University of Amsterdam study found <a class="ref" href="https://www.uva.nl/en/news/2024/peak-performance-uncovering-the-neural-mechanisms-behind-a-century-old-psychological-law" target="_blank" rel="noopener">fresh support for it</a>.</p>
+<p>To spec lives in between. So Dana moved the pressure. Off the four people, and onto the one behavior feeding all four numbers.</p>
+<blockquote class="pull">Too tight, it strips. Too loose, it walks off. To spec, it holds.</blockquote>
+<h2>Making It Hold</h2>
+<p>Finding bay 17 was the easy part. Keeping it fixed is where most change quietly dies. A good fix in week one. Drift in week three. By week six the old habit is back.</p>
+<p>Rosa had already shown Dana the answer. She doesn't torque the first car to spec and guess on the rest. Every wheel, every car, every time. That's a standard.</p>
+<p>Phillippa Lally's team at University College London found it took <a class="ref" href="https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit" target="_blank" rel="noopener">66 days on average</a> for a new behavior to become automatic. Repetition, in the same setting, over time. One memo won't do it. Twelve Tuesdays might.</p>
+<p>Ownership is the other half. Peter Gollwitzer and Paschal Sheeran reviewed 94 studies and found simple if-then plans make a <a class="ref" href="https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions" target="_blank" rel="noopener">meaningful difference</a> in follow through. So the next Tuesday, Dana wrote one on the board. If a waiter checks in, dispatch rotates it across three bays. Tom owns it. The room checks it in the first ten minutes, every week.</p>
+<h2>The Five Turns</h2>
+<p>Strip the story away and Dana made five moves. They're the same five I walk through with every leadership team I coach. They also sit at the center of Torque, the weekly method I built around one idea. You cannot manage a result. You can only manage the behavior that produces it.</p>
+<figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1034" width="100%" height="auto" role="img" aria-label="The Five Turns, a simple way to find the real problem behind any red number. 1, Find the pain. 2, Go upstream. 3, Remove the constraint. 4, Assign ownership. 5, Torque to spec. Tighten the system. Not the person.">
+  <rect width="1200" height="1034" fill="#F8F6F2"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#0E1B2E"/>
+  <text x="60" y="80" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" letter-spacing="3" fill="#5B6B7E" font-weight="700">THE TORQUE METHOD IN PRACTICE</text>
+  <text x="60" y="138" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="46" font-weight="700" fill="#0E1B2E">The Five Turns</text>
+  <text x="60" y="182" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#5B6B7E">A simple way to find the real problem behind any red number.</text>
+  <line x1="112" y1="272" x2="112" y2="768" stroke="#D9D2C3" stroke-width="4"/><g><title>1. Find the pain. Start with the red number everyone is staring at. Name it as a result, not a person.</title>
+  
+  <circle cx="112" cy="284" r="30" fill="#FFFFFF" stroke="#0E1B2E" stroke-width="3"/>
+  <text x="112" y="295" text-anchor="middle" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0E1B2E">1</text>
+  <text x="168" y="282" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#0E1B2E">Find the pain.</text>
+  <text x="168" y="312" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#5B6B7E">NAME THE RED NUMBER</text>
+  <text x="530" y="278" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">Start with the red number everyone is staring at. Name it as a</text><text x="530" y="308" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">result, not a person.</text>
+  </g><g><title>2. Go upstream. Walk the work, not the people. Follow the number back to where the work gets done: the bay, the counter, the phone.</title>
+  <line x1="60" y1="356" x2="1140" y2="356" stroke="#D9D2C3" stroke-width="1.5"/>
+  <circle cx="112" cy="408" r="30" fill="#FFFFFF" stroke="#0E1B2E" stroke-width="3"/>
+  <text x="112" y="419" text-anchor="middle" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0E1B2E">2</text>
+  <text x="168" y="406" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#0E1B2E">Go upstream.</text>
+  <text x="168" y="436" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#5B6B7E">WALK THE WORK</text>
+  <text x="530" y="402" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">Walk the work, not the people. Follow the number back to where</text><text x="530" y="432" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">the work gets done: the bay, the counter, the phone.</text>
+  </g><g><title>3. Remove the constraint. Find the rule, routing, or habit choking the work. Most of the time, nobody remembers making it.</title>
+  <line x1="60" y1="480" x2="1140" y2="480" stroke="#D9D2C3" stroke-width="1.5"/>
+  <circle cx="112" cy="532" r="30" fill="#FFFFFF" stroke="#0E1B2E" stroke-width="3"/>
+  <text x="112" y="543" text-anchor="middle" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0E1B2E">3</text>
+  <text x="168" y="530" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#0E1B2E">Remove the constraint.</text>
+  <text x="168" y="560" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#5B6B7E">FREE THE WORK</text>
+  <text x="530" y="526" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">Find the rule, routing, or habit choking the work. Most of the</text><text x="530" y="556" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">time, nobody remembers making it.</text>
+  </g><g><title>4. Assign ownership. One behavior, one owner, one date. Write it as an if-then plan so nobody has to guess.</title>
+  <line x1="60" y1="604" x2="1140" y2="604" stroke="#D9D2C3" stroke-width="1.5"/>
+  <circle cx="112" cy="656" r="30" fill="#FFFFFF" stroke="#0E1B2E" stroke-width="3"/>
+  <text x="112" y="667" text-anchor="middle" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0E1B2E">4</text>
+  <text x="168" y="654" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#0E1B2E">Assign ownership.</text>
+  <text x="168" y="684" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#5B6B7E">NAME WHO OWNS IT</text>
+  <text x="530" y="650" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">One behavior, one owner, one date. Write it as an if-then plan</text><text x="530" y="680" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">so nobody has to guess.</text>
+  </g><g><title>5. Torque to spec. Check it every week until it becomes the standard. Steady on the behavior. Easy on the person.</title>
+  <line x1="60" y1="728" x2="1140" y2="728" stroke="#D9D2C3" stroke-width="1.5"/>
+  <circle cx="112" cy="780" r="30" fill="#C8A24A" stroke="#C8A24A" stroke-width="3"/>
+  <text x="112" y="791" text-anchor="middle" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0E1B2E">5</text>
+  <text x="168" y="778" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#7A1E2C">Torque to spec.</text>
+  <text x="168" y="808" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#5B6B7E">HOLD IT EVERY WEEK</text>
+  <text x="530" y="774" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">Check it every week until it becomes the standard. Steady on the</text><text x="530" y="804" font-family="Georgia, serif" font-size="22" fill="#0E1B2E">behavior. Easy on the person.</text>
+  </g>
+  <rect x="60" y="882" width="1080" height="84" rx="8" fill="#0E1B2E"/>
+  <rect x="60" y="882" width="10" height="84" rx="4" fill="#C8A24A"/>
+  <text x="100" y="935" font-family="Georgia, serif" font-size="32" font-weight="700" font-style="italic" fill="#FFFFFF">Tighten the system. <tspan fill="#C8A24A">Not the person.</tspan></text>
+  <text x="1140" y="1012" text-anchor="end" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" letter-spacing="3" font-weight="700" fill="#C8A24A">THE PRESSURE LINE</text>
+</svg><table class="sr-only"><caption>The Five Turns, a simple way to find the real problem behind any red number. 1, Find the pain: start with the red number everyone is staring at and name it as a result, not a person. 2, Go upstream: walk the work, not the people, back to where the work gets done. 3, Remove the constraint: find the rule, routing, or habit choking the work. 4, Assign ownership: one behavior, one owner, one date, written as an if-then plan. 5, Torque to spec: check it every week until it becomes the standard. Tighten the system. Not the person.</caption><tr><th>1. Find the pain.</th><td>Start with the red number everyone is staring at. Name it as a result, not a person.</td></tr><tr><th>2. Go upstream.</th><td>Walk the work, not the people. Follow the number back to where the work gets done: the bay, the counter, the phone.</td></tr><tr><th>3. Remove the constraint.</th><td>Find the rule, routing, or habit choking the work. Most of the time, nobody remembers making it.</td></tr><tr><th>4. Assign ownership.</th><td>One behavior, one owner, one date. Write it as an if-then plan so nobody has to guess.</td></tr><tr><th>5. Torque to spec.</th><td>Check it every week until it becomes the standard. Steady on the behavior. Easy on the person.</td></tr></table></figure>
+<p>Dana's role through all five was guide and guardrail. Guide the room upstream before anyone reaches for a name. Guard the weekly check, especially when everything feels fine.</p>
+<p>Dana is a composite of the best leaders I've worked beside. They never did it alone. Someone in their corner knew which question to ask. And they kept the outcome, the behavior, and the owner where the whole team could see them, because whiteboards are built to be erased. That's the work Torque was built to do.</p>
+<h2>Ninety Days Later</h2>
+<p>Three weeks after that first Tuesday, Dana erased all four names. Eli was off 1.1. Bri's list was full. Victor and Kayla had real opportunities in front of them. Rosa was still in bay 17. By day ninety, the dispatch rule wasn't a fix anymore. It was the standard.</p>
+<p>The whiteboard still isn't perfectly clean. A few old ghosts remain. Nobody has added a new one.</p>
+<p>Every number in your building has a name next to it. More often than we admit, it's the wrong name, so we solve the wrong problem. The cause usually lives upstream, in a rule nobody remembers making, whether you run a six bay independent or a six rooftop group.</p>
+<p>Find the pain. Go upstream. Remove the constraint. Assign the owner. Then hold it to spec until it's simply how the store runs.</p>
+<p>Most meetings tighten the person. Great leaders torque the system to spec. Every Tuesday.</p>
+<p class="signoff">See differently. Think deeper. Lead forward.</p>
+<p class="signname">Coach Joe</p>
+<section class="move"><div class="label">Your Move</div><p>Before your next leadership meeting, look at the board.</p><p>Pick one red number with a name beside it. Before anyone decides what to do about the person, walk the number upstream one link at a time, and ask the room:</p><p class="q">“What would have to be true for a good person to produce this number?”</p><p>Run the five turns on that one number. Leave with one behavior, one owner, and one date, then check it every week.</p><p>And tell me in the comments: what's the bay 17 in your business?</p><p class="closer">Every board holds a few ghosts. Don't add one you could have saved.</p></section>
+
+<div class="close">
+<p class="bio">Joseph “Coach Joe” Clementi is an automotive operations leader, leadership coach, author of What Pressure Reveals and Built by Repetition, and founder of The Leadership Pressure Lab. His work helps dealerships and independent shops strengthen leadership, improve operational performance, and build cultures where accountability and people development work together.</p>
+<a class="cta" href="https://www.linkedin.com/in/joseph-clementi-92178714" target="_blank" rel="noopener">Follow on LinkedIn</a>
+<a class="cta alt" href="https://leadershippressurelab.com/monday-brief.html">More from the Monday Brief</a>
+</div>
+<p class="sig">The pressure never lies. Neither do the leaders formed by it.</p>
+<p class="by">Written by Joseph “Coach Joe” Clementi · © 2026 Joseph Clementi. All Rights Reserved.</p>
+<p class="tags">#Leadership #FixedOps #AutoRepair</p>
+</article>
+<footer>&copy; 2026 Joseph Clementi &middot; The Leadership Pressure Lab&trade;</footer>
+</body>
+</html>
